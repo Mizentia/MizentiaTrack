@@ -22,6 +22,6 @@ export function getDatabaseStats() {
 
 export function executeFactoryReset() {
   assertWriteAllowed('executeFactoryReset');
-  resetDatabase(true);
+  resetDatabase(false);
   emit(EVENT_NAMES.DATA_IMPORTED_OR_RESET, { reset: true });
 }

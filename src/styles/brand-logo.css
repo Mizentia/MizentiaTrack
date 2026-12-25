@@ -1,0 +1,66 @@
+.brand-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.brand-logo-svg {
+  display: block;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 8px rgba(16, 185, 129, 0.35));
+}
+
+.logo-coin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: coinFloat 2.8s ease-in-out infinite;
+}
+
+.logo-bar-1 {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: barPulse 2.4s ease-in-out infinite;
+}
+
+.logo-bar-2 {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: barPulse 2.4s ease-in-out 0.35s infinite;
+}
+
+.logo-bar-3 {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: barPulse 2.4s ease-in-out 0.7s infinite;
+}
+
+.brand-wordmark {
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.brand-wordmark-accent {
+  background: linear-gradient(135deg, #34d399, #818cf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes coinFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2.4px) scale(1.05); }
+}
+
+@keyframes barPulse {
+  0%, 100% { transform: scaleY(1); opacity: 0.92; }
+  50% { transform: scaleY(1.18); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-coin, .logo-bar-1, .logo-bar-2, .logo-bar-3 {
+    animation: none;
+  }
+}

@@ -1,12 +1,11 @@
 import { localStorageAdapter } from './localStorageAdapter.js';
 import { indexedDbAdapter } from './indexedDbAdapter.js';
 import { createEmptyDatabase } from './dbSchemaDefaults.js';
-import { ensureLatestSchema, migrateLegacyV1 } from './dbMigrations.js';
+import { ensureLatestSchema } from './dbMigrations.js';
 import { markPendingSync } from './offlineSyncQueue.js';
 import { restoreMetaFields, softDeleteMetaFields, touchMetaFields } from '../utils/idGenerator.js';
 
-export const STORAGE_KEY = 'money_tracker_v2_db';
-const LEGACY_KEY = 'money_tracker_data';
+export const STORAGE_KEY = 'money_tracker_v3_db';
 let cache = null;
 
 export function getDb() {
@@ -17,19 +16,10 @@ export function getDb() {
       cache = ensureLatestSchema(JSON.parse(raw));
       return cache;
     } catch {
-      cache = createEmptyDatabase(true);
+      cache = createEmptyDatabase(false);
     }
   } else {
-    const legacyRaw = localStorageAdapter.getItem(LEGACY_KEY);
-    if (legacyRaw) {
-      try {
-        cache = migrateLegacyV1(JSON.parse(legacyRaw));
-      } catch {
-        cache = createEmptyDatabase(true);
-      }
-    } else {
-      cache = createEmptyDatabase(true);
-    }
+    cache = createEmptyDatabase(false);
   }
   saveDb(cache, { skipSyncMark: true });
   return cache;
@@ -91,6 +81,6 @@ export function updateSingleton(name, patch) {
   return db[name];
 }
 
-export function resetDatabase(seedAccounts = true) {
+export function resetDatabase(seedAccounts = false) {
   return saveDb(createEmptyDatabase(seedAccounts));
 }

@@ -3,9 +3,8 @@ import { DEFAULT_THEORY_CONFIG } from '../constants/theoryConstants.js';
 import { ACCOUNT_TYPES } from '../constants/accountTypes.js';
 import { THEMES } from '../constants/themes.js';
 import { createMetaFields } from '../utils/idGenerator.js';
-import { toMinorUnits } from '../utils/moneyMath.js';
 
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 export function createDefaultSettings() {
   return {
@@ -30,44 +29,20 @@ export function createDefaultAccounts() {
   return [
     {
       ...createMetaFields('acc', 'acc_cash'),
-      name: 'হাতের ক্যাশ (Cash)',
+      name: 'ক্যাশ (Cash)',
       type: ACCOUNT_TYPES.CASH,
-      openingBalance: toMinorUnits(25000),
+      openingBalance: 0,
       currency: 'BDT',
       icon: '💵',
       color: '#10b981',
       includeInTheory100: true,
       isArchived: false,
-      note: 'দৈনন্দিন নগদ টাকা'
-    },
-    {
-      ...createMetaFields('acc', 'acc_bank'),
-      name: 'প্রাইমারি ব্যাংক (Bank)',
-      type: ACCOUNT_TYPES.BANK,
-      openingBalance: toMinorUnits(120000),
-      currency: 'BDT',
-      icon: '🏦',
-      color: '#3b82f6',
-      includeInTheory100: true,
-      isArchived: false,
-      note: 'মূল সঞ্চয় ও বেতন অ্যাকাউন্ট'
-    },
-    {
-      ...createMetaFields('acc', 'acc_mfs'),
-      name: 'বিকাশ / নগদ (MFS)',
-      type: ACCOUNT_TYPES.MFS,
-      openingBalance: toMinorUnits(15000),
-      currency: 'BDT',
-      icon: '📱',
-      color: '#ec4899',
-      includeInTheory100: true,
-      isArchived: false,
-      note: 'মোবাইল ব্যাংকিং ওয়ালেট'
+      note: ''
     }
   ];
 }
 
-export function createEmptyDatabase(seedAccounts = true) {
+export function createEmptyDatabase(seedAccounts = false) {
   return {
     accounts: seedAccounts ? createDefaultAccounts() : [],
     transactions: [],

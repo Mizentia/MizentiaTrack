@@ -8,6 +8,16 @@ import { EVENT_NAMES } from '../events/eventNames.js';
 
 export const LOCAL_CLIENT_ID = generateId('cli');
 
+function hasUserData(db) {
+  return (
+    (db?.accounts?.length || 0) > 0 ||
+    (db?.transactions?.length || 0) > 0 ||
+    (db?.projects?.length || 0) > 0 ||
+    (db?.people?.length || 0) > 0 ||
+    (db?.goals?.length || 0) > 0
+  );
+}
+
 export async function pushLocalToCloud(fetchFn = fetch) {
   const payload = { ...JSON.parse(serializeBackup()), clientId: LOCAL_CLIENT_ID };
   return cloudSyncAdapter.pushSnapshot(payload, fetchFn);
@@ -38,15 +48,24 @@ export async function smartSyncWithCloud(fetchFn = fetch) {
   const remote = await cloudSyncAdapter.pullSnapshot(fetchFn);
   if (!remote.ok) return remote;
 
-  const remoteTime = remote.data?.exportedAt || '';
-  const localTime = syncMeta.lastModifiedAt || getDb().appSettings?.updatedAt || '';
-
-  if (!remote.data || (syncMeta.pendingChanges && localTime >= remoteTime)) {
+  const localDb = getDb();
+  if (!remote.data) {
+    if (!hasUserData(localDb)) {
+      markSynced();
+      return { ok: true, empty: true };
+    }
     return pushLocalToCloud(fetchFn);
   }
-  if (remoteTime > localTime && remote.data?.data) {
+
+  const remoteTime = remote.data?.exportedAt || '';
+  const localTime = syncMeta.lastModifiedAt || localDb.appSettings?.updatedAt || '';
+
+  if (syncMeta.pendingChanges && localTime >= remoteTime && hasUserData(localDb)) {
+    return pushLocalToCloud(fetchFn);
+  }
+  if (remote.data?.data) {
     applyIncomingSnapshot(remote.data, 'firebase-smart-sync');
     return { ok: true, direction: 'PULL' };
   }
-  return pushLocalToCloud(fetchFn);
+  return { ok: true };
 }
