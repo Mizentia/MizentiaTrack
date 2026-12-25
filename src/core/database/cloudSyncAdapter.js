@@ -1,4 +1,5 @@
 import { localStorageAdapter } from './localStorageAdapter.js';
+import { DEFAULT_FIREBASE_CONFIG } from './firebaseDefaultConfig.js';
 import { pushToRtdb, pullFromRtdb } from './firebaseRtdbAdapter.js';
 import { pushToFirestore, pullFromFirestore } from './firebaseFirestoreAdapter.js';
 import { isNavigatorOnline, markSynced, markSyncError, setSyncing } from './offlineSyncQueue.js';
@@ -13,9 +14,15 @@ export const CLOUD_PROVIDERS = Object.freeze({
 });
 
 const DEFAULT_CFG = {
-  enabled: false, autoSync: true, provider: CLOUD_PROVIDERS.FIREBASE_RTDB,
-  databaseURL: '', projectId: '', apiKey: '', authToken: '',
-  syncKey: 'default_user', endpointUrl: ''
+  enabled: true,
+  autoSync: true,
+  provider: CLOUD_PROVIDERS.FIREBASE_RTDB,
+  databaseURL: DEFAULT_FIREBASE_CONFIG.databaseURL,
+  projectId: DEFAULT_FIREBASE_CONFIG.projectId,
+  apiKey: DEFAULT_FIREBASE_CONFIG.apiKey,
+  authToken: '',
+  syncKey: 'default_user',
+  endpointUrl: ''
 };
 
 function loadCfg() {

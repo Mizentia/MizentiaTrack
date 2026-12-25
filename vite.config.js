@@ -11,9 +11,7 @@ function copyPwaFilesPlugin() {
       const dist = path.join(root, 'dist');
       for (const file of ['manifest.json', 'service-worker.js']) {
         const src = path.join(root, file);
-        if (fs.existsSync(src)) {
-          fs.copyFileSync(src, path.join(dist, file));
-        }
+        if (fs.existsSync(src)) fs.copyFileSync(src, path.join(dist, file));
       }
     }
   };
@@ -22,16 +20,15 @@ function copyPwaFilesPlugin() {
 export default defineConfig({
   base: './',
   plugins: [react(), copyPwaFilesPlugin()],
-  server: {
-    host: true,
-    port: 5173
-  },
-  preview: {
-    host: true,
-    port: 4173
-  },
+  server: { host: true, port: 5173 },
+  preview: { host: true, port: 4173 },
   build: {
     outDir: 'dist',
-    sourcemap: false
+    sourcemap: false,
+    rollupOptions: {
+      output: {
+        manualChunks: { react: ['react', 'react-dom'] }
+      }
+    }
   }
 });

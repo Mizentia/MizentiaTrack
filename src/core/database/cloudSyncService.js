@@ -2,25 +2,31 @@ import { getDb, saveDb } from './dbInterface.js';
 import { serializeBackup } from './dbBackupSerializer.js';
 import { cloudSyncAdapter } from './cloudSyncAdapter.js';
 import { getSyncState, markSynced } from './offlineSyncQueue.js';
+import { generateId } from '../utils/idGenerator.js';
 import { emit } from '../events/eventBus.js';
 import { EVENT_NAMES } from '../events/eventNames.js';
 
+export const LOCAL_CLIENT_ID = generateId('cli');
+
 export async function pushLocalToCloud(fetchFn = fetch) {
-  const payload = JSON.parse(serializeBackup());
+  const payload = { ...JSON.parse(serializeBackup()), clientId: LOCAL_CLIENT_ID };
   return cloudSyncAdapter.pushSnapshot(payload, fetchFn);
+}
+
+export function applyIncomingSnapshot(payload, source = 'firebase-realtime') {
+  const incoming = payload?.data || payload;
+  if (!incoming || !Array.isArray(incoming.accounts)) return false;
+  saveDb(incoming, { skipSyncMark: true });
+  markSynced(payload?.exportedAt || new Date().toISOString());
+  emit(EVENT_NAMES.DATA_IMPORTED_OR_RESET, { source });
+  return true;
 }
 
 export async function pullCloudToLocal(fetchFn = fetch) {
   const res = await cloudSyncAdapter.pullSnapshot(fetchFn);
   if (!res.ok) return res;
-  const incoming = res.data?.data || res.data;
-  if (!incoming || !Array.isArray(incoming.accounts)) {
-    return { ok: true, empty: true };
-  }
-  saveDb(incoming, { skipSyncMark: true });
-  markSynced();
-  emit(EVENT_NAMES.DATA_IMPORTED_OR_RESET, { source: 'firebase-pull' });
-  return { ok: true, pulled: true };
+  const applied = applyIncomingSnapshot(res.data, 'firebase-pull');
+  return applied ? { ok: true, pulled: true } : { ok: true, empty: true };
 }
 
 export async function smartSyncWithCloud(fetchFn = fetch) {
@@ -39,9 +45,7 @@ export async function smartSyncWithCloud(fetchFn = fetch) {
     return pushLocalToCloud(fetchFn);
   }
   if (remoteTime > localTime && remote.data?.data) {
-    saveDb(remote.data.data, { skipSyncMark: true });
-    markSynced();
-    emit(EVENT_NAMES.DATA_IMPORTED_OR_RESET, { source: 'firebase-smart-sync' });
+    applyIncomingSnapshot(remote.data, 'firebase-smart-sync');
     return { ok: true, direction: 'PULL' };
   }
   return pushLocalToCloud(fetchFn);
