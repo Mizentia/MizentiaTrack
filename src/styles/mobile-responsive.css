@@ -8,7 +8,7 @@ button, select, input, textarea {
 }
 
 .mobile-only {
-  display: none;
+  display: none !important;
 }
 
 .mobile-nav-btn {
@@ -62,8 +62,9 @@ button, select, input, textarea {
 }
 
 @media (max-width: 900px) {
-  .mobile-only { display: inline-flex; align-items: center; }
-  .quick-fab { display: none; }
+  .mobile-only { display: inline-flex !important; align-items: center; }
+  .desktop-only { display: none !important; }
+  .quick-fab { display: none !important; }
   .top-header-bar {
     height: calc(54px + env(safe-area-inset-top, 0px));
     padding: env(safe-area-inset-top, 0px) 12px 0;
