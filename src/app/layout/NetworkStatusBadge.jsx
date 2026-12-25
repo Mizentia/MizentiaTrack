@@ -7,21 +7,26 @@ export function NetworkStatusBadge() {
   const net = useNetworkSync();
   const { t } = useTranslation();
 
-  let label = `💾 ${t('settings.statusLocalOnly')}`;
+  let label = t('settings.statusLocalOnly');
+  let dot = '#6366f1';
   let tone = 'primary';
 
   if (!net.isOnline) {
-    label = `📴 ${t('settings.statusOffline')}`;
+    label = t('settings.statusOffline');
+    dot = '#f59e0b';
     tone = 'warning';
   } else if (net.cloudEnabled) {
     if (net.syncing) {
-      label = '🔄 ...';
+      label = '...';
+      dot = '#6366f1';
       tone = 'primary';
     } else if (net.pendingChanges) {
-      label = `⏳ ${t('settings.statusPending')}`;
+      label = t('settings.statusPending');
+      dot = '#f59e0b';
       tone = 'warning';
     } else {
-      label = `🔥 ${t('settings.statusSynced')}`;
+      label = t('settings.statusSynced');
+      dot = '#10b981';
       tone = 'success';
     }
   }
@@ -29,14 +34,15 @@ export function NetworkStatusBadge() {
   return (
     <button
       type="button"
-      className={`badge badge-${tone}`}
-      style={{ border: 'none', cursor: net.cloudEnabled && net.isOnline ? 'pointer' : 'default' }}
+      className={`status-pill badge-${tone}`}
+      style={{ cursor: net.cloudEnabled && net.isOnline ? 'pointer' : 'default' }}
       onClick={() => {
         if (net.cloudEnabled && net.isOnline) smartSyncWithCloud();
       }}
       title={net.lastSyncedAt ? `Last synced: ${net.lastSyncedAt}` : label}
     >
-      {label}
+      <span style={{ width: 7, height: 7, borderRadius: '50%', background: dot }} />
+      <span>{label}</span>
     </button>
   );
 }

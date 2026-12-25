@@ -8,7 +8,6 @@ export function FontSizeSlider() {
   return (
     <select
       className="field-select"
-      style={{ width: 'auto' }}
       value={fontScale}
       onChange={(e) => setFontScale(Number(e.target.value))}
       aria-label="Font scale"

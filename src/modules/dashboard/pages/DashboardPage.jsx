@@ -25,7 +25,7 @@ export function DashboardPage({ onOpenGoals }) {
       <div className="flex-between">
         <h2 className="text-xl font-bold">🏠 {t('dashboard.title')}</h2>
         {canWrite ? (
-          <div className="flex-row">
+          <div className="quick-actions-grid">
             <Button variant="success" onClick={() => setModal('deposit')}>{t('dashboard.quickDeposit')}</Button>
             <Button variant="danger" onClick={() => setModal('expense')}>{t('dashboard.quickExpense')}</Button>
             <Button onClick={() => setModal('transfer')}>{t('dashboard.quickTransfer')}</Button>

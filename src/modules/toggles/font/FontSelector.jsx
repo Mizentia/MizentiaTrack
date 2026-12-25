@@ -8,7 +8,6 @@ export function FontSelector() {
   return (
     <select
       className="field-select"
-      style={{ width: 'auto' }}
       value={fontFamily}
       onChange={(e) => setFontFamily(e.target.value)}
       aria-label="Font family"

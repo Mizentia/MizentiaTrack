@@ -4,16 +4,33 @@ export function IconButton({ icon, label, onClick, disabled = false, badge = nul
   return (
     <button
       type="button"
-      className="btn"
+      className="btn btn-icon"
       onClick={onClick}
       disabled={disabled}
       title={label}
       aria-label={label}
-      style={{ position: 'relative', padding: '7px 10px' }}
+      style={{ position: 'relative' }}
     >
       <span>{icon}</span>
       {badge ? (
-        <span className="badge badge-danger" style={{ fontSize: '0.68rem', padding: '1px 6px' }}>
+        <span
+          style={{
+            position: 'absolute',
+            top: -4,
+            right: -4,
+            minWidth: 16,
+            height: 16,
+            padding: '0 4px',
+            borderRadius: 999,
+            background: 'var(--color-danger)',
+            color: '#fff',
+            fontSize: '0.65rem',
+            fontWeight: 700,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center'
+          }}
+        >
           {badge}
         </span>
       ) : null}

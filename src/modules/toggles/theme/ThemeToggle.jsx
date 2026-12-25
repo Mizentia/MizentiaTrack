@@ -10,7 +10,6 @@ export function ThemeToggle() {
   return (
     <select
       className="field-select"
-      style={{ width: 'auto' }}
       value={theme}
       onChange={(e) => setTheme(e.target.value)}
       aria-label={t('toggles.theme')}

@@ -11,7 +11,6 @@ export function ModeSwitcher() {
   return (
     <select
       className="field-select"
-      style={{ width: 'auto' }}
       value={mode}
       onChange={(e) => setAppMode(e.target.value)}
       aria-label={t('modes.label')}

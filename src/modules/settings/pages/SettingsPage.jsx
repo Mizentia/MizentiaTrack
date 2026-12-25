@@ -12,6 +12,7 @@ import { ShareCenterModal } from '../share/ShareCenterModal.jsx';
 import { PinSetupModal } from '../security/PinSetupModal.jsx';
 import { AutoLockSettings } from '../security/AutoLockSettings.jsx';
 import { CurrencySelector } from '../security/CurrencySelector.jsx';
+import { AppearanceSettingsCard } from '../security/AppearanceSettingsCard.jsx';
 
 export function SettingsPage() {
   useDbTick();
@@ -22,6 +23,8 @@ export function SettingsPage() {
   return (
     <div className="flex-col">
       <h2 className="text-xl font-bold">⚙️ {t('settings.title')}</h2>
+      <AppearanceSettingsCard />
+      <CloudSyncPanel />
       <div className="grid-2">
         <div className="card flex-col">
           <CurrencySelector />
@@ -36,7 +39,6 @@ export function SettingsPage() {
         </div>
       </div>
       <DatabaseStatusCard onOpenReset={() => setModal('reset')} />
-      <CloudSyncPanel />
       <ResetDatabaseModal isOpen={modal === 'reset'} onClose={() => setModal(null)} />
       <ImportDataModal isOpen={modal === 'import'} onClose={() => setModal(null)} />
       <ExportDataModal isOpen={modal === 'export'} onClose={() => setModal(null)} />

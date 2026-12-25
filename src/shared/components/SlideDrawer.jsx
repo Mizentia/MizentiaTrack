@@ -3,11 +3,11 @@ import React from 'react';
 export function SlideDrawer({ isOpen, title, onClose, children }) {
   if (!isOpen) return null;
   return (
-    <div className="modal-backdrop" onClick={onClose}>
+    <div className="modal-backdrop" style={{ justifyContent: 'flex-end', padding: 0 }} onClick={onClose}>
       <aside className="drawer-panel flex-col" onClick={(e) => e.stopPropagation()}>
-        <div className="flex-between">
-          <h3 className="text-lg font-bold">{title}</h3>
-          <button type="button" className="btn" onClick={onClose} aria-label="Close">
+        <div className="flex-between" style={{ paddingBottom: 8, borderBottom: '1px solid var(--border-color)' }}>
+          <div className="text-lg font-bold">{title}</div>
+          <button type="button" className="btn btn-icon" onClick={onClose} aria-label="Close">
             ✕
           </button>
         </div>
