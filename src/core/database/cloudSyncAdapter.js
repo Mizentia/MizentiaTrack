@@ -1,5 +1,4 @@
 import { localStorageAdapter } from './localStorageAdapter.js';
-import { DEFAULT_FIREBASE_CONFIG } from './firebaseDefaultConfig.js';
 import { pushToRtdb, pullFromRtdb } from './firebaseRtdbAdapter.js';
 import { pushToFirestore, pullFromFirestore } from './firebaseFirestoreAdapter.js';
 import { isNavigatorOnline, markSynced, markSyncError, setSyncing } from './offlineSyncQueue.js';
@@ -13,24 +12,18 @@ export const CLOUD_PROVIDERS = Object.freeze({
   CUSTOM: 'CUSTOM'
 });
 
-const DEFAULT_CFG = {
-  enabled: true,
-  autoSync: true,
-  provider: CLOUD_PROVIDERS.FIREBASE_RTDB,
-  databaseURL: DEFAULT_FIREBASE_CONFIG.databaseURL,
-  projectId: DEFAULT_FIREBASE_CONFIG.projectId,
-  apiKey: DEFAULT_FIREBASE_CONFIG.apiKey,
-  authToken: '',
-  syncKey: 'default_user',
-  endpointUrl: ''
-};
+export const DEFAULT_CLOUD_CFG = Object.freeze({
+  enabled: false, autoSync: true, provider: CLOUD_PROVIDERS.FIREBASE_RTDB,
+  databaseURL: '', projectId: '', apiKey: '', authToken: '',
+  syncKey: 'my_vault', endpointUrl: ''
+});
 
 function loadCfg() {
   try {
     const raw = localStorageAdapter.getItem(CFG_KEY);
-    return raw ? { ...DEFAULT_CFG, ...JSON.parse(raw) } : { ...DEFAULT_CFG };
+    return raw ? { ...DEFAULT_CLOUD_CFG, ...JSON.parse(raw) } : { ...DEFAULT_CLOUD_CFG };
   } catch {
-    return { ...DEFAULT_CFG };
+    return { ...DEFAULT_CLOUD_CFG };
   }
 }
 
@@ -52,20 +45,22 @@ export const cloudSyncAdapter = {
     return this.getConfig();
   },
 
+  resetConfig() {
+    syncConfig = { ...DEFAULT_CLOUD_CFG };
+    localStorageAdapter.removeItem(CFG_KEY);
+    return this.getConfig();
+  },
+
   async pushSnapshot(snapshot, fetchFn = fetch) {
     if (!syncConfig.enabled) return { ok: false, reason: 'CLOUD_SYNC_DISABLED' };
     if (!isNavigatorOnline()) return { ok: false, reason: 'OFFLINE' };
     setSyncing(true);
     try {
       let res;
-      if (syncConfig.provider === CLOUD_PROVIDERS.FIREBASE_RTDB) {
-        res = await pushToRtdb(syncConfig, snapshot, fetchFn);
-      } else if (syncConfig.provider === CLOUD_PROVIDERS.FIREBASE_FIRESTORE) {
-        res = await pushToFirestore(syncConfig, snapshot, fetchFn);
-      } else {
-        await customFetch(syncConfig.endpointUrl, {
-          method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(snapshot)
-        }, fetchFn);
+      if (syncConfig.provider === CLOUD_PROVIDERS.FIREBASE_RTDB) res = await pushToRtdb(syncConfig, snapshot, fetchFn);
+      else if (syncConfig.provider === CLOUD_PROVIDERS.FIREBASE_FIRESTORE) res = await pushToFirestore(syncConfig, snapshot, fetchFn);
+      else {
+        await customFetch(syncConfig.endpointUrl, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(snapshot) }, fetchFn);
         res = { ok: true, syncedAt: new Date().toISOString() };
       }
       markSynced(res.syncedAt);
@@ -82,14 +77,9 @@ export const cloudSyncAdapter = {
     setSyncing(true);
     try {
       let res;
-      if (syncConfig.provider === CLOUD_PROVIDERS.FIREBASE_RTDB) {
-        res = await pullFromRtdb(syncConfig, fetchFn);
-      } else if (syncConfig.provider === CLOUD_PROVIDERS.FIREBASE_FIRESTORE) {
-        res = await pullFromFirestore(syncConfig, fetchFn);
-      } else {
-        const r = await customFetch(syncConfig.endpointUrl, { method: 'GET' }, fetchFn);
-        res = { ok: true, data: await r.json() };
-      }
+      if (syncConfig.provider === CLOUD_PROVIDERS.FIREBASE_RTDB) res = await pullFromRtdb(syncConfig, fetchFn);
+      else if (syncConfig.provider === CLOUD_PROVIDERS.FIREBASE_FIRESTORE) res = await pullFromFirestore(syncConfig, fetchFn);
+      else res = { ok: true, data: await (await customFetch(syncConfig.endpointUrl, { method: 'GET' }, fetchFn)).json() };
       setSyncing(false);
       return res;
     } catch (err) {

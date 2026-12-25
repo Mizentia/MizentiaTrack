@@ -16,19 +16,23 @@ export function FirebaseConfigForm({ form, setForm, disabled }) {
       databaseURL: parsed.databaseURL || prev.databaseURL,
       projectId: parsed.projectId || prev.projectId,
       apiKey: parsed.apiKey || prev.apiKey,
+      syncKey: parsed.syncKey || prev.syncKey,
+      authToken: parsed.authToken || prev.authToken,
+      endpointUrl: parsed.endpointUrl || prev.endpointUrl,
       provider: parsed.provider || prev.provider
     }));
   }
 
   return (
     <div className="flex-col" style={{ gap: 10 }}>
+      <p className="text-muted text-sm">{t('settings.byodbHint')}</p>
       <label className="field-group">
         <span className="field-label">{t('settings.pasteConfig')}</span>
         <textarea
           className="field-input"
           rows={2}
           disabled={disabled}
-          placeholder='{ "apiKey": "...", "databaseURL": "https://...", "projectId": "..." }'
+          placeholder='Paste Firebase firebaseConfig OR MT_SYNC_... code'
           onChange={(e) => handleSnippetPaste(e.target.value)}
         />
       </label>
@@ -62,7 +66,7 @@ export function FirebaseConfigForm({ form, setForm, disabled }) {
         <TextInput label="Endpoint URL" value={form.endpointUrl} onChange={(v) => updateField('endpointUrl', v)} disabled={disabled} />
       ) : null}
       <div className="grid-2">
-        <TextInput label={t('settings.syncKey')} value={form.syncKey} onChange={(v) => updateField('syncKey', v)} placeholder="default_user" disabled={disabled} />
+        <TextInput label={t('settings.syncKey')} value={form.syncKey} onChange={(v) => updateField('syncKey', v)} placeholder="my_private_vault" disabled={disabled} />
         <TextInput label={t('settings.authToken')} type="password" value={form.authToken} onChange={(v) => updateField('authToken', v)} disabled={disabled} />
       </div>
     </div>

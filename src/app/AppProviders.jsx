@@ -39,6 +39,7 @@ export function AppProviders({ children }) {
     };
 
     const scheduleAutoPush = (payload) => {
+      if (payload?.cloudSync) { startRealtime(); return; }
       if (payload?.source?.startsWith?.('firebase')) return;
       const cfg = cloudSyncAdapter.getConfig();
       if (!cfg.enabled || !cfg.autoSync) return;

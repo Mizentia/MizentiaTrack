@@ -1,4 +1,4 @@
-const CACHE_NAME = 'moneytrack-offline-v8';
+const CACHE_NAME = 'moneytrack-offline-v9';
 const CORE_ASSETS = [
   './',
   './index.html',
