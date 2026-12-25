@@ -25,8 +25,8 @@ export function TopHeaderBar({ onOpenGoals, onOpenNotifications, onOpenMenu }) {
       <div className="flex-row" style={{ flexWrap: 'nowrap', gap: 6 }}>
         <div className="desktop-only">
           <ModeSwitcher />
+          <GlobalGoalDrawerTrigger onOpen={onOpenGoals} />
         </div>
-        <GlobalGoalDrawerTrigger onOpen={onOpenGoals} />
         <NotificationBell onOpen={onOpenNotifications} />
       </div>
     </header>
