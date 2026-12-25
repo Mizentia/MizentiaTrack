@@ -1,0 +1,20 @@
+{
+  "title": "প্রজেক্ট ম্যানেজমেন্ট",
+  "newProject": "+ নতুন প্রজেক্ট",
+  "projectName": "প্রজেক্টের নাম",
+  "description": "বিবরণ",
+  "capital": "প্রারম্ভিক মূলধন",
+  "budgetLimit": "বাজেট সীমা",
+  "targetProfit": "কাঙ্ক্ষিত লাভ",
+  "revenue": "মোট আয়",
+  "expense": "মোট খরচ",
+  "netProfit": "নিট লাভ",
+  "netLoss": "নিট লস",
+  "breakEven": "ব্রেক-ইভেন",
+  "roi": "ROI (%)",
+  "partners": "পার্টনার শেয়ার",
+  "partnerName": "পার্টনারের নাম",
+  "sharePercent": "শেয়ার (%)",
+  "addEntry": "+ আয় / খরচ এন্ট্রি",
+  "viewDetails": "বিস্তারিত"
+}

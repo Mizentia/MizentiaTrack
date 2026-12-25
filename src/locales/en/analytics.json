@@ -1,0 +1,14 @@
+{
+  "title": "Advanced Analytics & Forecast",
+  "dateRange": "Date Range",
+  "incomeVsExpense": "Income vs Expense",
+  "categoryBreakdown": "Category Breakdown",
+  "projectComparison": "Project Profit-Loss Comparison",
+  "theoryCompliance": "100% Theory Compliance Trend",
+  "forecast30": "30-Day Cash-Flow Forecast",
+  "projectedBalance": "Projected Balance (30d)",
+  "avgDailyBurn": "Avg Daily Spend",
+  "exportCsv": "Export CSV",
+  "printSummary": "Print / PDF",
+  "fullLedger": "Full Ledger Search"
+}

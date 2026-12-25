@@ -1,0 +1,11 @@
+{
+  "title": "Categories & Budgets",
+  "newCategory": "+ New Category",
+  "nameBn": "Bangla Name",
+  "nameEn": "English Name",
+  "type": "Type",
+  "icon": "Icon",
+  "color": "Color",
+  "monthlyBudget": "Monthly Budget Limit",
+  "systemBadge": "System"
+}

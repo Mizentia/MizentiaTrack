@@ -1,0 +1,8 @@
+export const PROJECT_STATUSES = Object.freeze({
+  ACTIVE: 'ACTIVE',
+  PAUSED: 'PAUSED',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED'
+});
+
+export const PROJECT_STATUS_LIST = Object.values(PROJECT_STATUSES);

@@ -1,0 +1,22 @@
+{
+  "title": "ড্যাশবোর্ড ও লাইভ কমান্ড সেন্টার",
+  "netWorth": "মোট নেট ওয়ার্থ",
+  "freeBalance": "ফ্রি ব্যালেন্স",
+  "reservedBalance": "গোল রিজার্ভ",
+  "monthlyFlow": "চলতি মাসের ক্যাশ-ফ্লো",
+  "monthlyDeposit": "মাসিক জমা",
+  "monthlyExpense": "মাসিক খরচ",
+  "netSavings": "নিট সঞ্চয়",
+  "savingsRate": "সঞ্চয়ের হার",
+  "goalsPreview": "গোল রেডিনেস প্রিভিউ",
+  "projectsSummary": "প্রজেক্ট সংক্ষিপ্তসার",
+  "debtSummary": "দেনা-পাওনা সংক্ষিপ্তসার",
+  "recentLedger": "সাম্প্রতিক লেনদেন",
+  "quickDeposit": "+ জমা",
+  "quickExpense": "- খরচ",
+  "quickTransfer": "ট্রান্সফার",
+  "quickGoal": "গোল অ্যালোকেট",
+  "openGoals": "সব গোল দেখুন",
+  "lentTotal": "পাওনা (ধার দেওয়া)",
+  "borrowedTotal": "দেনা (ধার নেওয়া)"
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Personal / Cash",
+  "tabDeposit": "Deposits",
+  "tabExpense": "Expenses",
+  "tabTarget": "Targets & Goals",
+  "tabBudget": "Monthly Budgets",
+  "addDeposit": "+ Add Deposit",
+  "addExpense": "- Add Expense",
+  "autoGoalSplit": "Auto Goal Split (allocate % of deposit)",
+  "splitPercent": "Percent (%)",
+  "targetGoal": "Target Goal",
+  "budgetWarning80": "Warning: Over 80% of monthly budget used",
+  "budgetExceeded": "Monthly budget limit exceeded!",
+  "totalDeposit": "Total Deposit",
+  "totalExpense": "Total Expense",
+  "netFlow": "Net Flow"
+}

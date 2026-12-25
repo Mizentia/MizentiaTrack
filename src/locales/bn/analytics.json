@@ -1,0 +1,14 @@
+{
+  "title": "অ্যাডভান্সড অ্যানালিটিক্স ও ফোরকাস্ট",
+  "dateRange": "তারিখের পরিসর",
+  "incomeVsExpense": "আয় বনাম খরচ",
+  "categoryBreakdown": "ক্যাটাগরি বিভাজন",
+  "projectComparison": "প্রজেক্ট লাভ-লস তুলনা",
+  "theoryCompliance": "১০০% থিওরি কমপ্লায়েন্স ট্রেন্ড",
+  "forecast30": "৩০-দিনের ক্যাশ-ফ্লো ফোরকাস্ট",
+  "projectedBalance": "সম্ভাব্য ব্যালেন্স (৩০ দিন পর)",
+  "avgDailyBurn": "গড় দৈনিক খরচ",
+  "exportCsv": "CSV এক্সপোর্ট",
+  "printSummary": "প্রিন্ট / PDF",
+  "fullLedger": "সম্পূর্ণ লেজার অনুসন্ধান"
+}

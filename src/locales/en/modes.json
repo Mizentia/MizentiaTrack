@@ -1,0 +1,9 @@
+{
+  "label": "Mode",
+  "both": "Both (Full)",
+  "manualInput": "Manual Input",
+  "viewOnly": "View Only",
+  "viewOnlyBanner": "View-Only Mode active — all add, edit, and delete operations are blocked.",
+  "manualHubTitle": "Manual Input Quick Hub",
+  "manualHubSubtitle": "Focused workspace for fast distraction-free entry"
+}

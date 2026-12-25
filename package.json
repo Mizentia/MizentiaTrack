@@ -1,0 +1,24 @@
+{
+  "name": "money-tracker",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/runVite.js",
+    "build": "node scripts/runVite.js build",
+    "preview": "node scripts/runVite.js preview",
+    "test": "node --test \"src/**/*.test.js\" \"tests/**/*.test.js\"",
+    "check:lines": "node scripts/checkLineLimit.js",
+    "check:structure": "node scripts/verifyFolderStructure.js",
+    "check:locales": "node scripts/validateLocalesSync.js",
+    "verify": "npm run check:lines && npm run check:structure && npm run check:locales && npm test && npm run build"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.7"
+  }
+}

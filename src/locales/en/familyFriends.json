@@ -1,0 +1,20 @@
+{
+  "title": "Family & Friends",
+  "newPerson": "+ Add Person",
+  "personName": "Name",
+  "relation": "Relation",
+  "phone": "Phone Number",
+  "monthlyTarget": "Monthly Target",
+  "tabPeople": "People",
+  "tabExpenses": "Person Expenses",
+  "tabLoans": "Loans & Debts",
+  "addExpense": "+ Person Expense",
+  "addLoan": "+ Record Loan",
+  "lent": "Lent (Receivable)",
+  "borrowed": "Borrowed (Payable)",
+  "repay": "Record Repayment",
+  "remaining": "Remaining Balance",
+  "dueDate": "Due Date",
+  "overdueWarning": "Overdue loan reminders!",
+  "openLoanWarning": "This person has active open loans. Delete anyway?"
+}

@@ -1,0 +1,15 @@
+html[data-font="hind"] body {
+  font-family: 'Hind Siliguri', 'Inter', system-ui, sans-serif;
+}
+
+html[data-font="noto"] body {
+  font-family: 'Noto Sans Bengali', 'Inter', system-ui, sans-serif;
+}
+
+html[data-font="inter"] body {
+  font-family: 'Inter', 'Hind Siliguri', system-ui, sans-serif;
+}
+
+html[data-font="system"] body {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}

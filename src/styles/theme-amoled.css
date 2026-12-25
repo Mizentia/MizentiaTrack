@@ -1,0 +1,22 @@
+[data-theme="AMOLED"] {
+  --color-primary: #818cf8;
+  --color-primary-hover: #a5b4fc;
+  --color-success: #34d399;
+  --color-success-bg: rgba(52, 211, 153, 0.14);
+  --color-danger: #f87171;
+  --color-danger-bg: rgba(248, 113, 113, 0.14);
+  --color-warning: #fbbf24;
+  --color-warning-bg: rgba(251, 191, 36, 0.15);
+  --color-reserve: #a78bfa;
+  --color-reserve-bg: rgba(167, 139, 250, 0.15);
+  --bg-body: #000000;
+  --bg-surface: #07090e;
+  --bg-card: #0c1018;
+  --bg-elevated: #141923;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --text-main: #ffffff;
+  --text-muted: #9ca3af;
+  --input-bg: #111622;
+  --backdrop: rgba(0, 0, 0, 0.88);
+}

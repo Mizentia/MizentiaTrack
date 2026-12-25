@@ -1,0 +1,11 @@
+export const APP_MODES = Object.freeze({
+  MANUAL_INPUT: 'MANUAL_INPUT',
+  VIEW_ONLY: 'VIEW_ONLY',
+  BOTH: 'BOTH'
+});
+
+export const APP_MODE_LIST = [
+  APP_MODES.BOTH,
+  APP_MODES.MANUAL_INPUT,
+  APP_MODES.VIEW_ONLY
+];

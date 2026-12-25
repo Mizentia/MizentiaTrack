@@ -1,0 +1,17 @@
+{
+  "title": "পার্সোনাল বা ক্যাশ",
+  "tabDeposit": "জমা (Deposit)",
+  "tabExpense": "খরচ (Expense)",
+  "tabTarget": "টার্গেট ও গোল",
+  "tabBudget": "মাসিক বাজেট",
+  "addDeposit": "+ নতুন জমা",
+  "addExpense": "- নতুন খরচ",
+  "autoGoalSplit": "অটো গোল স্প্লিট (আয়ের অংশ গোলে রাখুন)",
+  "splitPercent": "শতাংশ (%)",
+  "targetGoal": "কোন গোলে রাখবেন",
+  "budgetWarning80": "সতর্কতা: মাসিক বাজেটের ৮০%+ ব্যবহৃত হয়েছে",
+  "budgetExceeded": "বাজেট সীমা অতিক্রম করেছে!",
+  "totalDeposit": "মোট জমা",
+  "totalExpense": "মোট খরচ",
+  "netFlow": "নিট প্রবাহ"
+}

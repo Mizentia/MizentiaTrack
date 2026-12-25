@@ -1,0 +1,19 @@
+{
+  "title": "Accounts, Wallets & Transfers",
+  "newAccount": "+ New Account",
+  "newTransfer": "Transfer Funds",
+  "accountName": "Account Name",
+  "accountType": "Account Type",
+  "openingBalance": "Opening Balance",
+  "actualBalance": "Actual Balance",
+  "reservedBalance": "Goal Reserved",
+  "freeBalance": "Free Balance",
+  "fromAccount": "From Account",
+  "toAccount": "To Account",
+  "transferFee": "Transfer Fee / Charge",
+  "includeInTheory": "Include in 100% Theory",
+  "archive": "Archive",
+  "unarchive": "Unarchive",
+  "archivedBadge": "Archived",
+  "viewLedger": "View Ledger"
+}

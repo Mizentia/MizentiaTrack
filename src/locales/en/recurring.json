@@ -1,0 +1,13 @@
+{
+  "title": "Recurring Transactions",
+  "newRule": "+ New Recurring Rule",
+  "ruleTitle": "Title",
+  "frequency": "Frequency",
+  "nextRun": "Next Run Date",
+  "autoPost": "Auto-Post Enabled",
+  "processDue": "Process Due Rules",
+  "daily": "Daily",
+  "weekly": "Weekly",
+  "monthly": "Monthly",
+  "yearly": "Yearly"
+}

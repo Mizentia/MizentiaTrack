@@ -1,0 +1,22 @@
+{
+  "title": "Dashboard & Live Command Center",
+  "netWorth": "Total Net Worth",
+  "freeBalance": "Free Balance",
+  "reservedBalance": "Goal Reserved",
+  "monthlyFlow": "Monthly Cash-Flow",
+  "monthlyDeposit": "Monthly Deposit",
+  "monthlyExpense": "Monthly Expense",
+  "netSavings": "Net Savings",
+  "savingsRate": "Savings Rate",
+  "goalsPreview": "Goals Readiness Preview",
+  "projectsSummary": "Projects Summary",
+  "debtSummary": "Loans & Debts Summary",
+  "recentLedger": "Recent Transactions",
+  "quickDeposit": "+ Deposit",
+  "quickExpense": "- Expense",
+  "quickTransfer": "Transfer",
+  "quickGoal": "Allocate Goal",
+  "openGoals": "View All Goals",
+  "lentTotal": "Receivable (Lent)",
+  "borrowedTotal": "Payable (Borrowed)"
+}

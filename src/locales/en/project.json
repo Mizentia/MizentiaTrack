@@ -1,0 +1,20 @@
+{
+  "title": "Project Management",
+  "newProject": "+ New Project",
+  "projectName": "Project Name",
+  "description": "Description",
+  "capital": "Initial Capital",
+  "budgetLimit": "Budget Limit",
+  "targetProfit": "Target Profit",
+  "revenue": "Total Revenue",
+  "expense": "Total Expense",
+  "netProfit": "Net Profit",
+  "netLoss": "Net Loss",
+  "breakEven": "Break-Even",
+  "roi": "ROI (%)",
+  "partners": "Partner Splits",
+  "partnerName": "Partner Name",
+  "sharePercent": "Share (%)",
+  "addEntry": "+ Add Entry",
+  "viewDetails": "Details"
+}

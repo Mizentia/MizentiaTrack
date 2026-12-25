@@ -1,0 +1,19 @@
+{
+  "title": "অ্যাকাউন্ট, ওয়ালেট ও ট্রান্সফার",
+  "newAccount": "+ নতুন অ্যাকাউন্ট",
+  "newTransfer": "ট্রান্সফার করুন",
+  "accountName": "অ্যাকাউন্টের নাম",
+  "accountType": "অ্যাকাউন্টের ধরন",
+  "openingBalance": "প্রারম্ভিক ব্যালেন্স",
+  "actualBalance": "মোট ব্যালেন্স",
+  "reservedBalance": "গোল রিজার্ভ",
+  "freeBalance": "মুক্ত ব্যালেন্স",
+  "fromAccount": "যে অ্যাকাউন্ট থেকে",
+  "toAccount": "যে অ্যাকাউন্টে",
+  "transferFee": "ট্রান্সফার ফি / চার্জ",
+  "includeInTheory": "১০০% থিওরিতে অন্তর্ভুক্ত",
+  "archive": "আর্কাইভ করুন",
+  "unarchive": "সক্রিয় করুন",
+  "archivedBadge": "আর্কাইভড",
+  "viewLedger": "লেজার দেখুন"
+}

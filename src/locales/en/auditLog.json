@@ -1,0 +1,12 @@
+{
+  "title": "Audit Log & Recycle Bin",
+  "auditTab": "Audit History",
+  "trashTab": "Recycle Bin (30 Days)",
+  "undo": "Undo",
+  "redo": "Redo",
+  "restoreItem": "Restore",
+  "emptyTrash": "Recycle bin is empty",
+  "deletedAt": "Deleted At",
+  "action": "Action",
+  "entity": "Entity"
+}

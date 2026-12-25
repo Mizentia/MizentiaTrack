@@ -1,0 +1,11 @@
+{
+  "language": "Language",
+  "digits": "Digits (123/১২৩)",
+  "theme": "Theme",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeAmoled": "AMOLED",
+  "themeSystem": "System",
+  "fontFamily": "Font",
+  "fontScale": "Font Scale"
+}

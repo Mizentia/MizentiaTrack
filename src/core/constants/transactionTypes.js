@@ -1,0 +1,11 @@
+export const TRANSACTION_TYPES = Object.freeze({
+  DEPOSIT: 'DEPOSIT',
+  EXPENSE: 'EXPENSE',
+  TRANSFER: 'TRANSFER'
+});
+
+export const TRANSACTION_SCOPES = Object.freeze({
+  PERSONAL: 'PERSONAL',
+  PROJECT: 'PROJECT',
+  FAMILY_FRIEND: 'FAMILY_FRIEND'
+});

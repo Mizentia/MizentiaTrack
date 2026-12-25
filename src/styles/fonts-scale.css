@@ -1,0 +1,15 @@
+html[data-font-scale="90"] {
+  --font-base: 13.5px;
+}
+
+html[data-font-scale="100"] {
+  --font-base: 15px;
+}
+
+html[data-font-scale="112"] {
+  --font-base: 16.8px;
+}
+
+html[data-font-scale="125"] {
+  --font-base: 18.75px;
+}

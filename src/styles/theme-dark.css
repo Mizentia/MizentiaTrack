@@ -1,0 +1,22 @@
+:root, [data-theme="DARK"] {
+  --color-primary: #6366f1;
+  --color-primary-hover: #818cf8;
+  --color-success: #10b981;
+  --color-success-bg: rgba(16, 185, 129, 0.14);
+  --color-danger: #ef4444;
+  --color-danger-bg: rgba(239, 68, 68, 0.14);
+  --color-warning: #f59e0b;
+  --color-warning-bg: rgba(245, 158, 11, 0.15);
+  --color-reserve: #8b5cf6;
+  --color-reserve-bg: rgba(139, 92, 246, 0.15);
+  --bg-body: #0a0e17;
+  --bg-surface: #111827;
+  --bg-card: rgba(17, 24, 39, 0.88);
+  --bg-elevated: #1f2937;
+  --border-color: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text-main: #f9fafb;
+  --text-muted: #9ca3af;
+  --input-bg: #1e293b;
+  --backdrop: rgba(2, 6, 23, 0.78);
+}

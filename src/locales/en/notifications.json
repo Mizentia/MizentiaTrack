@@ -1,0 +1,10 @@
+{
+  "title": "Smart Notifications",
+  "markAllRead": "Mark All Read",
+  "empty": "No new alerts",
+  "goalReady": "Funds are ready to fulfill a goal!",
+  "theoryRisk": "100% Theory reserve warning",
+  "loanDue": "Loan due date reached or overdue",
+  "budgetAlert": "Category budget exceeded 80%",
+  "recurringDue": "Recurring transaction is due"
+}
